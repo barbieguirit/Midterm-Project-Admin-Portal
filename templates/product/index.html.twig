@@ -118,10 +118,15 @@
         background: rgba(168, 188, 161, 0.15);
         color: #5a6d54;
         padding: 6px 14px;
-        border-radius: 20px;
+        border-radius: 12px;
         font-size: 13px;
         font-weight: 500;
         border: 1px solid rgba(168, 188, 161, 0.3);
+        display: inline-block;
+        max-width: 140px; /* Limit width to force wrapping */
+    text-align: center;
+    line-height: 1.4; /* Better spacing between lines */
+    word-wrap: break-word; /* Allow text to wrap */
     }
 
     .price {
@@ -135,6 +140,9 @@
         border-radius: 20px;
         font-size: 13px;
         font-weight: 500;
+        display: inline-block;
+    white-space: nowrap; /* Prevent text wrapping */
+    text-align: center;
     }
 
     .stock.high {

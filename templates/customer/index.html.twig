@@ -127,13 +127,20 @@
     .customers-table {
         background: #fff;
         border-radius: 12px;
-        overflow: hidden;
+        overflow-x: auto;
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        padding: 20px;
+    }
+    
+    .table-wrapper {
+        overflow-x: auto;
+        width: 100%;
     }
 
     .table-header {
-        padding: 20px 25px;
+        padding: 0 0 20px 0;
         border-bottom: 2px solid #f0f0f0;
+        margin-bottom: 20px;
     }
 
     .table-header h3 {
@@ -153,11 +160,11 @@
     }
 
     thead th {
-        padding: 18px 20px;
+        padding: 18px 15px;
         text-align: left;
         font-weight: 600;
         color: #fff;
-        font-size: 14px;
+        font-size: 13px;
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
@@ -175,10 +182,35 @@
         border-bottom: none;
     }
 
+    /* Removed fixed widths - let DataTables auto-size, except Actions */
+    thead th:nth-child(9) { 
+        min-width: 100px;
+        width: 100px;
+    }
+    
+    tbody td:nth-child(9) {
+        min-width: 100px;
+        width: 100px;
+    }
+
+    tbody tr {
+        border-bottom: 1px solid #f0f0f0;
+        transition: all 0.2s ease;
+    }
+
+    tbody tr:hover {
+        background: rgba(244, 194, 194, 0.05);
+    }
+
+    tbody tr:last-child {
+        border-bottom: none;
+    }
+
     tbody td {
-        padding: 20px;
+        padding: 20px 15px;
         color: #2c3e50;
         font-size: 14px;
+        vertical-align: middle;
     }
 
     .customer-id {
@@ -214,11 +246,17 @@
     .customer-email {
         color: #7f8c8d;
         font-size: 13px;
+        word-wrap: break-word;
+        word-break: break-word;
+        line-height: 1.4;
     }
 
     .customer-phone {
         color: #2c3e50;
         font-weight: 500;
+        word-wrap: break-word;
+        word-break: break-word;
+        line-height: 1.4;
     }
 
     .customer-date {
@@ -315,6 +353,76 @@
         box-shadow: 0 6px 20px rgba(244, 194, 194, 0.4);
     }
 
+    /* DataTables Styling */
+    .dataTables_wrapper .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .dataTables_wrapper .dataTables_length {
+        float: left;
+        text-align: left;
+        margin-bottom: 0 !important;
+    }
+
+    .dataTables_wrapper .dataTables_filter {
+        float: right;
+        text-align: right;
+        margin-bottom: 0 !important;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        margin-left: 6px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid #dcdcdc;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    .dataTables_wrapper .dataTables_filter input:focus {
+        border-color: #F4C2C2;
+        box-shadow: 0 0 3px rgba(244, 194, 194, 0.4);
+    }
+
+    .dataTables_wrapper .dataTables_paginate {
+        text-align: right;
+        padding-top: 10px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        display: inline-block;
+        border-radius: 6px !important;
+        border: 1px solid #ddd !important;
+        padding: 6px 12px !important;
+        margin: 0 3px !important;
+        font-size: 13px;
+        background: #fff !important;
+        color: #2c3e50 !important;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+        background: linear-gradient(135deg, #F4C2C2, #A8BCA1) !important;
+        color: #fff !important;
+        border-color: transparent !important;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+        background: linear-gradient(135deg, #F4C2C2, #A8BCA1) !important;
+        color: #fff !important;
+        border: none !important;
+        box-shadow: 0 0 5px rgba(244, 194, 194, 0.3);
+    }
+
+    .dataTables_wrapper .dataTables_info {
+        color: #5a6d54;
+        padding-top: 12px;
+        font-size: 13px;
+    }
+
     @media (max-width: 768px) {
         .stats-grid {
             grid-template-columns: 1fr;
@@ -392,7 +500,7 @@
         <div class="table-header">
             <h3>Customers List</h3>
         </div>
-        <table>
+        <table id="customersTable">
             <thead>
                 <tr>
                     <th>ID</th>
@@ -454,4 +562,43 @@
         </table>
     </div>
 </div>
+
+{# DataTables Integration #}
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+        $('#customersTable').DataTable({
+            pageLength: 10,
+            lengthMenu: [5, 10, 25, 50],
+            ordering: true,
+            searching: true,
+            autoWidth: false,
+            columnDefs: [
+                { width: "5%", targets: 0 },   // ID
+                { width: "15%", targets: 1 },  // Customer
+                { width: "18%", targets: 2 },  // Email
+                { width: "12%", targets: 3 },  // Phone
+                { width: "12%", targets: 4 },  // Registered Date
+                { width: "7%", targets: 5 },   // Orders
+                { width: "10%", targets: 6 },  // Total Spent
+                { width: "10%", targets: 7 },  // Status
+                { width: "11%", targets: 8 }   // Actions
+            ],
+            language: {
+                search: "Search:",
+                lengthMenu: "Show _MENU_ entries",
+                info: "Showing _START_ to _END_ of _TOTAL_ entries",
+                paginate: {
+                    previous: "Previous",
+                    next: "Next"
+                }
+            },
+            dom: '<"top"lf>rt<"bottom"ip><"clear">'
+        });
+    });
+</script>
 {% endblock %}

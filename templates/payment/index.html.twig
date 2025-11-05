@@ -10,6 +10,9 @@
     }
 
     .payments-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         margin-bottom: 30px;
         padding-bottom: 20px;
         border-bottom: 2px solid #f0f0f0;
@@ -33,6 +36,41 @@
         height: 30px;
         background: linear-gradient(180deg, #F4C2C2, #A8BCA1);
         border-radius: 3px;
+    }
+
+    .btn-add {
+        background: linear-gradient(135deg, #F4C2C2, #A8BCA1);
+        color: #fff;
+        padding: 12px 25px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(244, 194, 194, 0.3);
+    }
+
+    .btn-add:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(244, 194, 194, 0.4);
+        color: #fff;
+    }
+
+    .btn-add span {
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .alert {
+        background: rgba(168, 188, 161, 0.15);
+        border: 1px solid rgba(168, 188, 161, 0.3);
+        color: #5a6d54;
+        padding: 15px 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        font-size: 14px;
     }
 
     /* Statistics Cards */
@@ -167,6 +205,10 @@
 
     tbody tr:hover {
         background: rgba(244, 194, 194, 0.05);
+    }
+
+    tbody tr:last-child {
+        border-bottom: none;
     }
 
     tbody td {
@@ -351,19 +393,21 @@
 <div class="content-wrapper">
     <div class="payments-header">
         <div class="payments-title">Payments Management</div>
+        <a href="{{ path('app_payment_new') }}" class="btn-add">
+            <span>+</span> Add Payment Entry
+        </a>
     </div>
+
+    {% for message in app.flashes('success') %}
+        <div class="alert">{{ message }}</div>
+    {% endfor %}
 
     <!-- Statistics Cards -->
     <div class="stats-grid">
         <div class="stat-card">
             <div class="stat-header">
                 <span class="stat-title">Total Payments</span>
-                <div class="stat-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #A8BCA1;">
-                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
-                        <line x1="1" y1="10" x2="23" y2="10"></line>
-                    </svg>
-                </div>
+                <div class="stat-icon">💳</div>
             </div>
             <h2 class="stat-value">{{ stats.total }}</h2>
         </div>
@@ -371,12 +415,7 @@
         <div class="stat-card pending">
             <div class="stat-header">
                 <span class="stat-title">Pending</span>
-                <div class="stat-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #f39c12;">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <polyline points="12 6 12 12 16 14"></polyline>
-                    </svg>
-                </div>
+                <div class="stat-icon">⏳</div>
             </div>
             <h2 class="stat-value">{{ stats.pending }}</h2>
         </div>
@@ -384,13 +423,7 @@
         <div class="stat-card failed">
             <div class="stat-header">
                 <span class="stat-title">Failed/Refunded</span>
-                <div class="stat-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #e74c3c;">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="15" y1="9" x2="9" y2="15"></line>
-                        <line x1="9" y1="9" x2="15" y2="15"></line>
-                    </svg>
-                </div>
+                <div class="stat-icon">❌</div>
             </div>
             <h2 class="stat-value">{{ stats.failed }}</h2>
         </div>
@@ -398,28 +431,17 @@
         <div class="stat-card revenue">
             <div class="stat-header">
                 <span class="stat-title">Total Revenue</span>
-                <div class="stat-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #27ae60;">
-                        <line x1="12" y1="1" x2="12" y2="23"></line>
-                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                    </svg>
-                </div>
+                <div class="stat-icon">💰</div>
             </div>
-            <h2 class="stat-value">₱{{ stats.revenue|number_format(2) }}</h2>
+            <h2 class="stat-value">${{ stats.revenue|number_format(2) }}</h2>
         </div>
 
         <div class="stat-card average">
             <div class="stat-header">
                 <span class="stat-title">Avg Payment</span>
-                <div class="stat-icon">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #3498db;">
-                        <line x1="12" y1="2" x2="12" y2="22"></line>
-                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-                        <polyline points="22 18 18 22 14 18"></polyline>
-                    </svg>
-                </div>
+                <div class="stat-icon">📊</div>
             </div>
-            <h2 class="stat-value">₱{{ stats.avg|number_format(2) }}</h2>
+            <h2 class="stat-value">${{ stats.avg|number_format(2) }}</h2>
         </div>
     </div>
 
@@ -448,7 +470,7 @@
                     <td class="customer-cell">{{ payment.customer.fullName }}</td>
                     <td><span class="method-badge">{{ payment.method }}</span></td>
                     <td class="date-cell">{{ payment.date|date('M d, Y') }}</td>
-                    <td class="amount-cell">₱{{ payment.amount|number_format(2) }}</td>
+                    <td class="amount-cell">${{ payment.amount|number_format(2) }}</td>
                     <td>
                         {% if payment.status == 'Paid' %}
                             <span class="status-badge status-paid">Paid</span>
@@ -472,14 +494,9 @@
                 <tr>
                     <td colspan="9">
                         <div class="no-payments">
-                            <div class="no-payments-icon">
-                                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
-                                    <line x1="1" y1="10" x2="23" y2="10"></line>
-                                </svg>
-                            </div>
+                            <div class="no-payments-icon">💳</div>
                             <h3>No payment records found</h3>
-                            <p>Payment records will appear here once orders are processed</p>
+                            <p>Start by adding your first payment entry</p>
                         </div>
                     </td>
                 </tr>

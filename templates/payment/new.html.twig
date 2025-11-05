@@ -231,10 +231,8 @@
 
         {{ form_start(form) }}
 
-        {# All form fields go above the button now #}
-
         <div class="form-group">
-            {{ form_label(form.order, 'Order') }}
+            {{ form_label(form.order, 'Order', {'label_attr': {'class': 'form-label'}}) }}
             {{ form_widget(form.order) }}
             {{ form_errors(form.order) }}
             <div class="form-hint">Select the order this payment is for</div>
@@ -266,38 +264,24 @@
             <div class="form-hint">When was the payment received?</div>
         </div>
 
-        {# Other fields that were showing below the button #}
         <div class="form-group">
-            {{ form_row(form.paymentReference) }}
+            {{ form_label(form.reference, 'Reference Number (Optional)') }}
+            {{ form_widget(form.reference, {'attr': {'placeholder': 'e.g., TXN123456'}}) }}
+            {{ form_errors(form.reference) }}
+            <div class="form-hint">Transaction ID or reference number for this payment</div>
         </div>
 
         <div class="form-group">
-            {{ form_row(form.customer) }}
-        </div>
-
-        <div class="form-group">
-            {{ form_row(form.status) }}
-        </div>
-
-        <div class="form-group">
-            {{ form_row(form.paid) }}
-        </div>
-
-        <div class="form-group">
-            {{ form_row(form.transactionRef) }}
-        </div>
-
-        <div class="form-group">
-            {{ form_row(form.adminNotes) }}
-        </div>
-
-        <div class="form-group">
-            {{ form_row(form.proof) }}
+            {{ form_label(form.remarks, 'Remarks (Optional)') }}
+            {{ form_widget(form.remarks, {'attr': {'placeholder': 'Add any notes or remarks...', 'rows': '4'}}) }}
+            {{ form_errors(form.remarks) }}
+            <div class="form-hint">Add any additional notes about this payment</div>
         </div>
 
         <button type="submit" class="btn-submit">Record Payment</button>
 
-        {{ form_end(form, {'render_rest': false}) }}
+        {{ form_end(form) }}
     </div>
 </div>
+
 {% endblock %}

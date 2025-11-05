@@ -15,13 +15,8 @@ class Payment
     #[ORM\Column]
     private ?int $id = null;
 
-    // Main payment reference (unique)
     #[ORM\Column(length: 100, unique: true)]
     private ?string $reference = null;
-
-    // ✅ Additional optional payment reference
-    #[ORM\Column(length: 255, nullable: true)]
-    private ?string $paymentReference = null;
 
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false)]
@@ -52,149 +47,25 @@ class Payment
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $proof = null; // path to uploaded receipt
 
-    // ✅ NEW FIELD — to indicate if the payment has been fully paid
-    #[ORM\Column(type: 'boolean')]
-    private ?bool $paid = false;
-
-    // ---------------------------
-    // Getters and Setters
-    // ---------------------------
-
-    public function getId(): ?int
-    {
-        return $this->id;
-    }
-
-    public function getReference(): ?string
-    {
-        return $this->reference;
-    }
-
-    public function setReference(string $reference): self
-    {
-        $this->reference = $reference;
-        return $this;
-    }
-
-    public function getPaymentReference(): ?string
-    {
-        return $this->paymentReference;
-    }
-
-    public function setPaymentReference(?string $paymentReference): self
-    {
-        $this->paymentReference = $paymentReference;
-        return $this;
-    }
-
-    public function getOrder(): ?Order
-    {
-        return $this->order;
-    }
-
-    public function setOrder(?Order $order): self
-    {
-        $this->order = $order;
-        return $this;
-    }
-
-    public function getCustomer(): ?Customer
-    {
-        return $this->customer;
-    }
-
-    public function setCustomer(?Customer $customer): self
-    {
-        $this->customer = $customer;
-        return $this;
-    }
-
-    public function getMethod(): ?string
-    {
-        return $this->method;
-    }
-
-    public function setMethod(string $method): self
-    {
-        $this->method = $method;
-        return $this;
-    }
-
-    public function getDate(): ?\DateTimeInterface
-    {
-        return $this->date;
-    }
-
-    public function setDate(\DateTimeInterface $date): self
-    {
-        $this->date = $date;
-        return $this;
-    }
-
-    public function getAmount(): ?float
-    {
-        return $this->amount;
-    }
-
-    public function setAmount(float $amount): self
-    {
-        $this->amount = $amount;
-        return $this;
-    }
-
-    public function getStatus(): ?string
-    {
-        return $this->status;
-    }
-
-    public function setStatus(string $status): self
-    {
-        $this->status = $status;
-        return $this;
-    }
-
-    public function getTransactionRef(): ?string
-    {
-        return $this->transactionRef;
-    }
-
-    public function setTransactionRef(?string $transactionRef): self
-    {
-        $this->transactionRef = $transactionRef;
-        return $this;
-    }
-
-    public function getAdminNotes(): ?string
-    {
-        return $this->adminNotes;
-    }
-
-    public function setAdminNotes(?string $adminNotes): self
-    {
-        $this->adminNotes = $adminNotes;
-        return $this;
-    }
-
-    public function getProof(): ?string
-    {
-        return $this->proof;
-    }
-
-    public function setProof(?string $proof): self
-    {
-        $this->proof = $proof;
-        return $this;
-    }
-
-    // ✅ Getter and setter for $paid
-    public function isPaid(): ?bool
-    {
-        return $this->paid;
-    }
-
-    public function setPaid(bool $paid): self
-    {
-        $this->paid = $paid;
-        return $this;
-    }
+    public function getId(): ?int { return $this->id; }
+    public function getReference(): ?string { return $this->reference; }
+    public function setReference(string $reference): self { $this->reference = $reference; return $this; }
+    public function getOrder(): ?Order { return $this->order; }
+    public function setOrder(?Order $order): self { $this->order = $order; return $this; }
+    public function getCustomer(): ?Customer { return $this->customer; }
+    public function setCustomer(?Customer $customer): self { $this->customer = $customer; return $this; }
+    public function getMethod(): ?string { return $this->method; }
+    public function setMethod(string $method): self { $this->method = $method; return $this; }
+    public function getDate(): ?\DateTimeInterface { return $this->date; }
+    public function setDate(\DateTimeInterface $date): self { $this->date = $date; return $this; }
+    public function getAmount(): ?float { return $this->amount; }
+    public function setAmount(float $amount): self { $this->amount = $amount; return $this; }
+    public function getStatus(): ?string { return $this->status; }
+    public function setStatus(string $status): self { $this->status = $status; return $this; }
+    public function getTransactionRef(): ?string { return $this->transactionRef; }
+    public function setTransactionRef(?string $transactionRef): self { $this->transactionRef = $transactionRef; return $this; }
+    public function getAdminNotes(): ?string { return $this->adminNotes; }
+    public function setAdminNotes(?string $adminNotes): self { $this->adminNotes = $adminNotes; return $this; }
+    public function getProof(): ?string { return $this->proof; }
+    public function setProof(?string $proof): self { $this->proof = $proof; return $this; }
 }

@@ -43,57 +43,27 @@ class Order
         $this->orderDate = new \DateTimeImmutable();
     }
 
-    // Getters
+    // ✅ Getters and setters
+
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getCustomerName(): string
+    public function getCustomerName(): ?string
     {
         return $this->customerName;
     }
 
-    public function getOrderDate(): \DateTimeImmutable
-    {
-        return $this->orderDate;
-    }
-
-    public function getTotalAmount(): float
-    {
-        return $this->totalAmount;
-    }
-
-    public function getPaymentStatus(): string
-    {
-        return $this->paymentStatus;
-    }
-
-    public function getOrderStatus(): string
-    {
-        return $this->orderStatus;
-    }
-
-    public function getCustomerEmail(): ?string
-    {
-        return $this->customerEmail;
-    }
-
-    public function getCustomerPhone(): ?string
-    {
-        return $this->customerPhone;
-    }
-
-    public function getShippingAddress(): ?string
-    {
-        return $this->shippingAddress;
-    }
-
-    // Setters
     public function setCustomerName(string $customerName): self
     {
         $this->customerName = $customerName;
         return $this;
+    }
+
+    public function getOrderDate(): ?\DateTimeImmutable
+    {
+        return $this->orderDate;
     }
 
     public function setOrderDate(\DateTimeImmutable $orderDate): self
@@ -102,10 +72,20 @@ class Order
         return $this;
     }
 
+    public function getTotalAmount(): ?float
+    {
+        return $this->totalAmount;
+    }
+
     public function setTotalAmount(float $totalAmount): self
     {
         $this->totalAmount = $totalAmount;
         return $this;
+    }
+
+    public function getPaymentStatus(): ?string
+    {
+        return $this->paymentStatus;
     }
 
     public function setPaymentStatus(string $paymentStatus): self
@@ -114,10 +94,20 @@ class Order
         return $this;
     }
 
+    public function getOrderStatus(): ?string
+    {
+        return $this->orderStatus;
+    }
+
     public function setOrderStatus(string $orderStatus): self
     {
         $this->orderStatus = $orderStatus;
         return $this;
+    }
+
+    public function getCustomerEmail(): ?string
+    {
+        return $this->customerEmail;
     }
 
     public function setCustomerEmail(?string $customerEmail): self
@@ -126,10 +116,20 @@ class Order
         return $this;
     }
 
+    public function getCustomerPhone(): ?string
+    {
+        return $this->customerPhone;
+    }
+
     public function setCustomerPhone(?string $customerPhone): self
     {
         $this->customerPhone = $customerPhone;
         return $this;
+    }
+
+    public function getShippingAddress(): ?string
+    {
+        return $this->shippingAddress;
     }
 
     public function setShippingAddress(?string $shippingAddress): self

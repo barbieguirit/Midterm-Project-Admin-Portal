@@ -6,7 +6,7 @@
 {% block content %}
 <style>
     .form-container {
-        max-width: 800px;
+        max-width: 900px;
         margin: 0 auto;
     }
 
@@ -65,6 +65,26 @@
         font-size: 14px;
     }
 
+    .form-section {
+        margin-bottom: 35px;
+    }
+
+    .form-section-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f0f0f0;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .form-section-title svg {
+        color: #A8BCA1;
+    }
+
     .form-group {
         margin-bottom: 25px;
     }
@@ -91,6 +111,11 @@
         font-family: 'Poppins', sans-serif;
     }
 
+    .form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
     .form-group input:focus,
     .form-group select:focus,
     .form-group textarea:focus {
@@ -110,6 +135,12 @@
     .form-row {
         display: grid;
         grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .form-row-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
         gap: 20px;
     }
 
@@ -142,7 +173,8 @@
         .form-card {
             padding: 25px 20px;
         }
-        .form-row {
+        .form-row,
+        .form-row-3 {
             grid-template-columns: 1fr;
         }
     }
@@ -161,37 +193,91 @@
 
         {{ form_start(form) }}
         
-        <div class="form-row">
-            <div class="form-group">
-                {{ form_label(form.fullName, 'Full Name') }}
-                {{ form_widget(form.fullName, {'attr': {'placeholder': 'Enter customer full name'}}) }}
-                {{ form_errors(form.fullName) }}
+        <!-- Basic Information Section -->
+        <div class="form-section">
+            <div class="form-section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+                Basic Information
             </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    {{ form_label(form.fullName, 'Full Name') }}
+                    {{ form_widget(form.fullName, {'attr': {'placeholder': 'Enter customer full name'}}) }}
+                    {{ form_errors(form.fullName) }}
+                </div>
+                <div class="form-group">
+                    {{ form_label(form.email, 'Email Address') }}
+                    {{ form_widget(form.email, {'attr': {'placeholder': 'customer@example.com'}}) }}
+                    {{ form_errors(form.email) }}
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    {{ form_label(form.phoneNumber, 'Phone Number') }}
+                    {{ form_widget(form.phoneNumber, {'attr': {'placeholder': '+63 912 345 6789'}}) }}
+                    {{ form_errors(form.phoneNumber) }}
+                </div>
+                <div class="form-group">
+                    {{ form_label(form.status, 'Customer Status') }}
+                    {{ form_widget(form.status) }}
+                    {{ form_errors(form.status) }}
+                </div>
+            </div>
+
             <div class="form-group">
-                {{ form_label(form.email, 'Email Address') }}
-                {{ form_widget(form.email, {'attr': {'placeholder': 'customer@example.com'}}) }}
-                {{ form_errors(form.email) }}
+                {{ form_label(form.registeredDate, 'Registration Date') }}
+                {{ form_widget(form.registeredDate) }}
+                {{ form_errors(form.registeredDate) }}
+                <div class="form-hint">You can adjust this if adding a past customer.</div>
             </div>
         </div>
 
-        <div class="form-row">
-            <div class="form-group">
-                {{ form_label(form.phoneNumber, 'Phone Number') }}
-                {{ form_widget(form.phoneNumber, {'attr': {'placeholder': '+63 912 345 6789'}}) }}
-                {{ form_errors(form.phoneNumber) }}
+        <!-- Address Information Section -->
+        <div class="form-section">
+            <div class="form-section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Address Information
             </div>
+
             <div class="form-group">
-                {{ form_label(form.status, 'Customer Status') }}
-                {{ form_widget(form.status) }}
-                {{ form_errors(form.status) }}
+                {{ form_label(form.shippingAddress, 'Shipping Address') }}
+                {{ form_widget(form.shippingAddress, {'attr': {'placeholder': 'Enter complete shipping address'}}) }}
+                {{ form_errors(form.shippingAddress) }}
+                <div class="form-hint">Enter the complete address where orders should be shipped.</div>
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.billingAddress, 'Billing Address') }}
+                {{ form_widget(form.billingAddress, {'attr': {'placeholder': 'Enter billing address (optional)'}}) }}
+                {{ form_errors(form.billingAddress) }}
+                <div class="form-hint">Leave blank if same as shipping address.</div>
             </div>
         </div>
 
-        <div class="form-group">
-            {{ form_label(form.registeredDate, 'Registration Date') }}
-            {{ form_widget(form.registeredDate) }}
-            {{ form_errors(form.registeredDate) }}
-            <div class="form-hint">You can adjust this if adding a past customer.</div>
+        <!-- Notes Section -->
+        <div class="form-section">
+            <div class="form-section-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+                Additional Notes
+            </div>
+
+            <div class="form-group">
+                {{ form_label(form.notes, 'Notes') }}
+                {{ form_widget(form.notes, {'attr': {'placeholder': 'Any additional information about this customer...'}}) }}
+                {{ form_errors(form.notes) }}
+                <div class="form-hint">Optional notes about customer preferences, special instructions, etc.</div>
+            </div>
         </div>
 
         <button type="submit" class="btn-submit">

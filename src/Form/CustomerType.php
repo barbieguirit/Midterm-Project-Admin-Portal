@@ -8,6 +8,7 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TelType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -17,6 +18,7 @@ class CustomerType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
+            // Basic Information
             ->add('fullName', TextType::class, [
                 'label' => 'Full Name',
             ])
@@ -38,6 +40,22 @@ class CustomerType extends AbstractType
             ->add('registeredDate', DateTimeType::class, [
                 'widget' => 'single_text',
                 'label' => 'Registered Date',
+            ])
+            
+            // Address Information
+            ->add('shippingAddress', TextareaType::class, [
+                'label' => 'Shipping Address',
+                'required' => false,
+            ])
+            ->add('billingAddress', TextareaType::class, [
+                'label' => 'Billing Address',
+                'required' => false,
+            ])
+            
+            // Notes
+            ->add('notes', TextareaType::class, [
+                'label' => 'Notes',
+                'required' => false,
             ]);
     }
 
